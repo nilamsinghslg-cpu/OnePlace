@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONEPLACE | Your Personal Workspace</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ONEPLACE LOADING SCREEN -->
+<div id="oneplaceLoader">
+    <!-- FLOATING RED PARTICLES -->
+<div class="loader-particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+    <div class="loader-content">
+        <div class="loader-logo">
+            <i data-lucide="zap"></i>
+        </div>
+
+        <h1>ONE<span>PLACE</span></h1>
+        <p>PLAN • LEARN • TRACK • GROW</p>
+
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+
+        <small>Loading your workspace...</small>
+    </div>
+</div>
+
+
+<header class="header">
+    <h1><i data-lucide="zap"></i> ONEPLACE</h1>
+    <p>Your personal productivity space</p>
+    <button id="themeToggle"><i data-lucide="moon"></i> Dark Mode</button>
+</header>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+    <img src="logo.png" alt="ONEPLACE Logo" class="sidebar-logo">
+    <h2>ONEPLACE</h2>
+</div>
+
+    <p class="sidebar-label">MENU</p>
+    <nav class="sidebar-nav">
+        <a href="#dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="#notesApp"><i data-lucide="notebook-pen"></i> Notes</a>
+        <a href="#todoApp"><i data-lucide="list-checks"></i> Tasks</a>
+        <a href="#calculatorApp"><i data-lucide="calculator"></i> Calculator</a>
+        <a href="#focusApp"><i data-lucide="timer"></i> Focus Timer</a>
+        <a href="#learningHub"><i data-lucide="book-open"></i> Learning Hub</a>
+        <a href="#expensesApp"><i data-lucide="wallet"></i> Expenses</a>
+        <a href="#calendarSection"><i data-lucide="calendar-days"></i> Calendar</a>
+    </nav>
+
+    <p class="sidebar-label">PREFERENCES</p>
+    <nav class="sidebar-nav">
+        <a href="#profile"><i data-lucide="user-round"></i> Profile</a>
+        <a href="#settings"><i data-lucide="settings"></i> Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>Made with <i data-lucide="heart"></i></p>
+        <small>ONEPLACE v3.0</small>
+    </div>
+</aside>
+
+<main id="dashboard">
+
+    <section class="welcome-banner">
+        <div>
+            <span class="welcome-tag">YOUR PERSONAL WORKSPACE</span>
+            <h1>Welcome Back!</h1>
+            <p>Stay focused, stay productive. Make today count!</p>
+        </div>
+        <div class="welcome-icon">
+            <i data-lucide="rocket"></i>
+        </div>
+    </section>
+
+    <section id="profile" class="profile-section">
+        <h2><i data-lucide="user-round"></i> My Profile</h2>
+        <img id="profilePreview" src="" alt="Profile Photo">
+        <input type="file" id="profileUpload" accept="image/*">
+        <input type="text" id="username" placeholder="Enter your name">
+        <button id="saveProfile">Save Profile</button>
+        <p id="welcomeMessage"></p>
+    </section>
+
+    <section class="dashboard-stats">
+        <h2><i data-lucide="chart-no-axes-column-increasing"></i> Dashboard Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i data-lucide="notebook-pen"></i>
+                <h3>Notes</h3>
+                <p id="notesCount">0</p>
+            </div>
+            <div class="stat-card">
+                <i data-lucide="list-checks"></i>
+                <h3>Tasks</h3>
+                <p id="tasksCount">0</p>
+            </div>
+            <div class="stat-card">
+                <i data-lucide="wallet"></i>
+                <h3>Expenses</h3>
+                <p id="expensesTotal">₹0</p>
+            </div>
+            <div class="stat-card">
+                <i data-lucide="book-open"></i>
+                <h3>Courses</h3>
+                <p id="coursesCount">4</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-actions-section">
+        <h2><i data-lucide="zap"></i> Quick Actions</h2>
+        <div class="quick-actions-container">
+            <button onclick="document.getElementById('notesApp').scrollIntoView({behavior:'smooth'})"><i data-lucide="notebook-pen"></i> Open Notes</button>
+            <button onclick="document.getElementById('todoApp').scrollIntoView({behavior:'smooth'})"><i data-lucide="list-checks"></i> Open Tasks</button>
+            <button onclick="document.getElementById('expensesApp').scrollIntoView({behavior:'smooth'})"><i data-lucide="wallet"></i> Expenses</button>
+            <button onclick="document.getElementById('calendarSection').scrollIntoView({behavior:'smooth'})"><i data-lucide="calendar-days"></i> Calendar</button>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <h2><i data-lucide="search"></i> Search Tools</h2>
+        <input type="text" id="toolSearch" placeholder="Search your tools...">
+    </section>
+
+    <section id="notesApp" class="app-card">
+        <h2><i data-lucide="notebook-pen"></i> Notes App</h2>
+        <input type="text" id="noteTitle" placeholder="Note title">
+        <textarea id="noteInput" placeholder="Write your note..."></textarea>
+        <button id="addNote">Add Note</button>
+        <div id="notesList"></div>
+    </section>
+
+    <section id="todoApp" class="app-card">
+        <h2><i data-lucide="list-checks"></i> To-Do List</h2>
+        <input type="text" id="todoInput" placeholder="Enter a task">
+        <button id="addTodo">Add Task</button>
+        <div id="todoList"></div>
+    </section>
+
+    <section id="calculatorApp" class="app-card">
+        <h2><i data-lucide="calculator"></i> Calculator</h2>
+        <input type="text" id="calculatorDisplay" readonly placeholder="0">
+        <div class="calculator-buttons">
+            <button onclick="clearCalculator()">AC</button>
+            <button onclick="deleteCalculator()">DEL</button>
+            <button onclick="appendCalculator('/')">÷</button>
+            <button onclick="appendCalculator('*')">×</button>
+            <button onclick="appendCalculator('7')">7</button>
+            <button onclick="appendCalculator('8')">8</button>
+            <button onclick="appendCalculator('9')">9</button>
+            <button onclick="appendCalculator('-')">−</button>
+            <button onclick="appendCalculator('4')">4</button>
+            <button onclick="appendCalculator('5')">5</button>
+            <button onclick="appendCalculator('6')">6</button>
+            <button onclick="appendCalculator('+')">+</button>
+            <button onclick="appendCalculator('1')">1</button>
+            <button onclick="appendCalculator('2')">2</button>
+            <button onclick="appendCalculator('3')">3</button>
+            <button onclick="appendCalculator('.')">.</button>
+            <button onclick="appendCalculator('0')">0</button>
+            <button onclick="calculateResult()" class="equal-button">=</button>
+        </div>
+    </section>
+
+    <section id="focusApp" class="app-card">
+        <h2><i data-lucide="timer"></i> Focus Timer</h2>
+        <div id="timerDisplay">25:00</div>
+        <div class="timer-buttons">
+            <button id="startTimer">Start</button>
+            <button id="pauseTimer">Pause</button>
+            <button id="resetTimer">Reset</button>
+        </div>
+    </section>
+
+    <section id="learningHub" class="app-card">
+        <h2><i data-lucide="graduation-cap"></i> Learning Hub</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <i data-lucide="code"></i>
+                <h3>Python</h3>
+                <button onclick="openCourse('python')">Start Learning</button>
+            </div>
+            <div class="course-card">
+                <i data-lucide="globe"></i>
+                <h3>HTML</h3>
+                <button onclick="openCourse('html')">Start Learning</button>
+            </div>
+            <div class="course-card">
+                <i data-lucide="palette"></i>
+                <h3>CSS</h3>
+                <button onclick="openCourse('css')">Start Learning</button>
+            </div>
+            <div class="course-card">
+                <i data-lucide="file-code"></i>
+                <h3>JavaScript</h3>
+                <button onclick="openCourse('javascript')">Start Learning</button>
+            </div>
+        </div>
+        <div id="courseContent"></div>
+    </section>
+
+    <section id="expensesApp" class="app-card">
+        <h2><i data-lucide="wallet"></i> Expenses Tracker</h2>
+        <input type="text" id="expenseName" placeholder="Expense name">
+        <input type="number" id="expenseAmount" placeholder="Amount">
+        <button id="addExpense">Add Expense</button>
+        <h3>Total: <span id="totalExpenses">₹0</span></h3>
+        <div id="expenseList"></div>
+    </section>
+
+    <section id="calendarSection" class="app-card">
+        <h2><i data-lucide="calendar-days"></i> Calendar</h2>
+        <div class="calendar-header">
+            <button id="prevMonth" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+            <h3 id="calendarMonth"></h3>
+            <button id="nextMonth" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div id="calendarDays"></div>
+        <div class="event-form">
+            <input type="date" id="eventDate">
+            <input type="text" id="eventName" placeholder="Event name">
+            <button id="addEvent">Add Event</button>
+        </div>
+        <div id="eventList"></div>
+    </section>
+
+    <section class="app-card">
+        <h2><i data-lucide="bell"></i> Notifications</h2>
+        <p id="notificationStatus">Notifications are currently disabled.</p>
+        <button id="enableNotifications">Enable Notifications</button>
+        <button id="testNotification">Test Notification</button>
+    </section>
+
+    <section class="app-card">
+        <h2><i data-lucide="database-backup"></i> Backup & Restore</h2>
+        <button id="exportBackup">Export Backup</button>
+        <input type="file" id="importBackup" accept=".json,application/json">
+    </section>
+
+    <section id="settings" class="settings-section">
+        <h2><i data-lucide="settings"></i> ONEPLACE Settings</h2>
+
+        <div class="setting-item">
+            <h3><i data-lucide="palette"></i> Theme Settings</h3>
+            <button id="settingsTheme">Toggle Theme</button>
+        </div>
+
+        <div class="setting-item">
+            <h3><i data-lucide="bell"></i> Notification Settings</h3>
+            <button id="settingsNotifications">Notification Settings</button>
+        </div>
+
+        <div class="setting-item">
+            <h3><i data-lucide="user-round"></i> Profile Information</h3>
+            <input type="text" id="settingsUsername" placeholder="Update username">
+            <input type="file" id="settingsProfilePhoto" accept="image/*">
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>Made with <i data-lucide="heart"></i> | ONEPLACE</p>
+        <small>Your personal productivity workspace</small>
+    </footer>
+
+</main>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="script.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>
